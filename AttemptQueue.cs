@@ -1,9 +1,20 @@
 static class AttemptQueue
 {
-    // Условие: README.md, пункт 1.
     public static List<int> DefenseOrder(List<int> teams, List<int> failFirst)
     {
-        // TODO: напишите решение здесь
-        return new List<int>();
+        Queue<int> queue = new Queue<int>(teams);
+        HashSet<int> fail = new HashSet<int>(failFirst);
+        List<int> attempts = new List<int>();
+
+        while (queue.Count > 0)
+        {
+            int team = queue.Dequeue();
+            attempts.Add(team);
+
+            if (fail.Remove(team))
+                queue.Enqueue(team);
+        }
+
+        return attempts;
     }
 }
